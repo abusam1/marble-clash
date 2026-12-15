@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: marble-clash-server
+    runtime: node
+    plan: starter # free instances sleep and drop WebSocket matches; use a paid instance for real players
+    buildCommand: npm ci && npm run build:server
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CLIENT_ORIGIN
+        sync: false
+      - key: GUEST_TOKEN_SECRET
+        generateValue: true
+      - key: INVITE_TTL_MINUTES
+        value: "30"
+      - key: RECONNECT_GRACE_SECONDS
+        value: "30"
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
